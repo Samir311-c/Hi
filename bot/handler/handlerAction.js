@@ -13,6 +13,10 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 		)
 			return;
 
+		// inboxOnly: ignore all group chats, work only in private inbox
+		if (global.GoatBot.config.inboxOnly == true && event.isGroup === true)
+			return;
+
 		const message = createFuncMessage(api, event);
 
 		await handlerCheckDB(usersData, threadsData, event);
